@@ -1,0 +1,59 @@
+{
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.72
+  },
+  "char_tfidf": {
+    "min_n": 3,
+    "max_n": 5
+  },
+  "candidate_depth": 60,
+  "per_channel_depth": 40,
+  "rrf_depth": 80,
+  "rrf_k": 45,
+  "retrieval_weights": {
+    "head": 1.00,
+    "bm25": 0.80,
+    "word": 1.20,
+    "char": 1.20,
+    "knowledge": 0.55,
+    "dense": 1.0
+  },
+  "final_weights": {
+    "rrf": 0.28,
+    "head": 0.10,
+    "bm25": 0.07,
+    "word": 0.20,
+    "char": 0.28,
+    "knowledge": 0.04,
+    "dense": 0.12,
+    "structure": 0.09
+  },
+  "models": {
+    "dense_model_path": null,
+    "cross_encoder_model_path": null,
+    "dense_query_prefix": "query: ",
+    "dense_document_prefix": "passage: ",
+    "cross_encoder_weight": 0.45,
+    "batch_size": 32
+  },
+  "full_mode": {
+    "auto_install_dependencies": true,
+    "requirements": "requirements-neural.txt",
+    "venv_dir": ".venv",
+    "dense_model": {
+      "repo_id": "intfloat/multilingual-e5-small",
+      "revision": "d1d99a1efae6779390caba937d92c54b5bc70e51",
+      "local_dir": "models/multilingual-e5-small",
+      "required_files": ["config.json", "model.safetensors", "modules.json"],
+      "allow_patterns": ["*.json", "*.model", "*.txt", "*.safetensors", "1_Pooling/*"]
+    },
+    "cross_encoder": {
+      "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "37b7dae5f6e67224103bc19904748dafe6a74a34",
+      "local_dir": "models/mmarco-mMiniLMv2-L12-H384-v1",
+      "required_files": ["config.json", "model.safetensors", "tokenizer.json"],
+      "allow_patterns": ["*.json", "*.model", "*.txt", "*.safetensors"]
+    }
+  }
+}
